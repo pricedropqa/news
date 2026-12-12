@@ -1,4 +1,4 @@
-/* PriceDrop QA News — RSS reader PWA */
+/* MT RSS Feed — RSS reader (web app + Android app) */
 (() => {
   "use strict";
   const PAGE = 40;
@@ -7,6 +7,7 @@
     (u) => "https://pd-feed-proxy.mathewdev84.workers.dev/?url=" + encodeURIComponent(u),
   ];
   const $ = (id) => document.getElementById(id);
+  const WEB_VERSION = "2.0";   // raise this with every change to the web app
 
   // ---------- safe storage ----------
   const store = {
@@ -552,6 +553,11 @@
   render();
   refresh(false);
   setInterval(renderStatus, 60000);
+  // Version numbers, shown under Settings → About. Inside the Android app, the app adds its own version.
+  try {
+    const apk = window.MTApp && window.MTApp.version ? window.MTApp.version() : "";
+    $("appVersion").textContent = (apk ? `MT RSS Feed app ${apk} · ` : "") + `Web version ${WEB_VERSION}`;
+  } catch {}
   // News is updated every hour: while the app is open, pick up the new batch without a manual refresh.
   setInterval(() => {
     if (document.visibilityState === "visible" && Date.now() - state.data.updated > 62 * 60000) refresh(false);

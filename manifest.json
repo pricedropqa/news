@@ -1,7 +1,7 @@
 {
-  "name": "PriceDrop QA News",
-  "short_name": "PD News",
-  "description": "Tech, Malayalam, world and football news from 23 sites, updated every 30 minutes.",
+  "name": "MT RSS Feed",
+  "short_name": "MT RSS",
+  "description": "Tech, Android, Malayalam, world and football news plus OTT release dates, updated every hour.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
